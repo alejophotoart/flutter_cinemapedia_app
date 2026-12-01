@@ -2,7 +2,12 @@ import 'package:cinemapedia/config/router/app_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:cinemapedia/config/theme/app_theme.dart';
 
-void main() {
+import 'package:flutter_dotenv/flutter_dotenv.dart';
+
+Future<void> main() async {
+
+  await dotenv.load(fileName: 'config.env');
+  
   runApp(const MainApp());
 }
 
