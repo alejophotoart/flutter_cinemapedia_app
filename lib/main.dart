@@ -1,4 +1,5 @@
 import 'package:cinemapedia/config/router/app_router.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:cinemapedia/config/theme/app_theme.dart';
 
@@ -8,7 +9,9 @@ Future<void> main() async {
 
   await dotenv.load(fileName: 'config.env');
   
-  runApp(const MainApp());
+  runApp(
+    const ProviderScope(child: MainApp())
+  );
 }
 
 class MainApp extends StatelessWidget {
