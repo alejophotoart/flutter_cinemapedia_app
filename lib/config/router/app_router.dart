@@ -3,12 +3,18 @@ import 'package:cinemapedia/presentation/views/views.dart';
 import 'package:go_router/go_router.dart';
 
 final appRouter = GoRouter(
-  initialLocation: '/',
+  initialLocation: '/home/0',
   routes: [
 
-    ShellRoute(
-      builder: (context, state, child) {
-        return HomeScreen(childView: child);
+    GoRoute(
+      path: '/home/:page',
+      name: HomeScreen.name,
+      builder: (context, state) {
+
+        int pageIndex = int.parse(state.pathParameters['page'] ?? '0');
+        if ( pageIndex > 2 || pageIndex < 0 ) pageIndex = 0;
+        return HomeScreen(pageIndex: pageIndex);
+      
       },
       routes: [
         
@@ -60,6 +66,12 @@ final appRouter = GoRouter(
 
     //   ]
     // ),
+
+
+    GoRoute(
+      path: '/',
+      redirect: (_, _) => '/home/0',
+    ),
 
 
   ]
